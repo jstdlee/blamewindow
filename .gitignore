@@ -1,6 +1,4 @@
-archives/
-build/
-dist/
-runtime/
-*.spec
-*.tmp
+/bin/
+*.exe
+*.log
+.DS_Store
