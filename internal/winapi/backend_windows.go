@@ -125,7 +125,7 @@ var enumCallback = windows.NewCallback(func(hwnd uintptr, _ uintptr) uintptr {
 	return 1
 })
 
-func New() Backend {
+func platformBackend() Backend {
 	b := &windowsBackend{marks: make(map[uintptr]*mark), stop: make(chan struct{})}
 	go b.loop()
 	return b

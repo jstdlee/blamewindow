@@ -14,7 +14,7 @@ func TestPreviewStill(t *testing.T) {
 	if out == "" {
 		t.Skip("set BLAMEWINDOW_SHOT=/path.png to render")
 	}
-	backend := winapi.New()
+	backend := winapi.NewFake()
 	a := newApp(backend)
 	a.windows.Set([]winapi.WindowInfo{
 		{HWND: 0x101, Class: "ConsoleWindowClass", Title: "PROD-01 — ssh deploy@10.0.1.12"},

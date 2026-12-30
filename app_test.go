@@ -22,7 +22,7 @@ func pump(tt *ui.Tester, cond func() bool) bool {
 }
 
 func TestWindowListAndBlameFlow(t *testing.T) {
-	backend := winapi.New()
+	backend := winapi.NewFake()
 	a := newApp(backend)
 	tt := ui.NewTester(a.view, 1040, 700)
 	if !pump(tt, func() bool { return len(a.windows.Peek()) > 0 }) {
@@ -62,7 +62,7 @@ func TestWindowListAndBlameFlow(t *testing.T) {
 }
 
 func TestSearchAndResetAll(t *testing.T) {
-	backend := winapi.New()
+	backend := winapi.NewFake()
 	a := newApp(backend)
 	tt := ui.NewTester(a.view, 1040, 700)
 	if !pump(tt, func() bool { return len(a.windows.Peek()) > 0 }) {
@@ -109,7 +109,7 @@ func TestConfigRoundTripAndClamp(t *testing.T) {
 	if c.TextSize != 16 || c.Transparency != 15 || c.BlinkHz != 1 || c.Position != 1 || c.ColorIndex != 0 {
 		t.Fatalf("clamped = %+v", c)
 	}
-	a := newApp(winapi.New())
+	a := newApp(winapi.NewFake())
 	a.textSize.Set(20)
 	a.transparency.Set(30)
 	a.position.Set(2)
@@ -122,7 +122,7 @@ func TestConfigRoundTripAndClamp(t *testing.T) {
 }
 
 func TestSettingsLiveUpdateAndUpdateMark(t *testing.T) {
-	backend := winapi.New()
+	backend := winapi.NewFake()
 	a := newApp(backend)
 	tt := ui.NewTester(a.view, 1040, 700)
 	if !pump(tt, func() bool { return len(a.windows.Peek()) > 0 }) {
@@ -168,7 +168,7 @@ func (failingBackend) Apply(hwnd uintptr, text string, color winapi.Color, st wi
 }
 
 func TestApplyErrorShowsBanner(t *testing.T) {
-	backend := failingBackend{winapi.New()}
+	backend := failingBackend{winapi.NewFake()}
 	a := newApp(backend)
 	tt := ui.NewTester(a.view, 1040, 700)
 	if !pump(tt, func() bool { return len(a.windows.Peek()) > 0 }) {
@@ -187,7 +187,7 @@ func TestApplyErrorShowsBanner(t *testing.T) {
 }
 
 func TestWindowGoneRemovesMarkAndNotifies(t *testing.T) {
-	backend := winapi.New()
+	backend := winapi.NewFake()
 	a := newApp(backend)
 	tt := ui.NewTester(a.view, 1040, 700)
 	if !pump(tt, func() bool { return len(a.windows.Peek()) > 0 }) {

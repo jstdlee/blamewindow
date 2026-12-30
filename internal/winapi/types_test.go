@@ -47,7 +47,7 @@ func TestOverlaySize(t *testing.T) {
 }
 
 func TestFakeBackendLifecycle(t *testing.T) {
-	b := New()
+	b := NewFake()
 	ws, err := b.ListWindows()
 	if err != nil || len(ws) < 3 {
 		t.Fatalf("windows=%v err=%v", ws, err)
@@ -80,7 +80,7 @@ func TestFakeBackendLifecycle(t *testing.T) {
 }
 
 func TestFakeBackendGoneCallback(t *testing.T) {
-	b := New()
+	b := NewFake()
 	fb, ok := b.(interface{ SimulateGone(uintptr) })
 	if !ok {
 		t.Fatal("fake backend should support SimulateGone")

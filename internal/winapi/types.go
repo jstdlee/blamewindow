@@ -44,6 +44,8 @@ type Caps struct {
 	OSBuild  uint32
 }
 
+func New() Backend { return platformBackend() }
+
 // Backend applies borders and alert overlays to other windows.
 type Backend interface {
 	ListWindows() ([]WindowInfo, error)

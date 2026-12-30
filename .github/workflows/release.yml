@@ -35,9 +35,12 @@ jobs:
           Write-Host "Tag $env:GITHUB_REF_NAME matches version $version"
 
       - name: Test and vet
+        shell: pwsh
         run: |
           go test ./...
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           go vet ./...
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build Windows exe
         run: go build -trimpath -ldflags "-s -w" -o dist/blamewindow.exe .
